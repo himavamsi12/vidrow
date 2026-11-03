@@ -46,7 +46,7 @@ const AOC = [
   {
     n: "04",
     title: "Output",
-    head: "~700 Ads made",
+    head: "~306 Ads made",
     desc: "Each shipped with multiple hooks into the account across the six months.",
   },
 ];
@@ -154,7 +154,7 @@ export default function PlatinumRxCaseStudy() {
               THE GROWTH
             </div>
             <h2 className="csp-mid-h">
-              Growth scaled 5x
+              Growth scaled 20x
               <br />
               in six months.
             </h2>

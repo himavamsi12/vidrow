@@ -133,7 +133,7 @@ export default function PlatinumRxCaseStudy() {
           </div>
           <div className="csp-metaItem">
             <span className="csp-metaLabel">Result</span>
-            <span className="csp-metaValue">XX scale in Reach</span>
+            <span className="csp-metaValue">3X in 3 months</span>
           </div>
         </div>
       </div>
@@ -215,7 +215,7 @@ export default function PlatinumRxCaseStudy() {
             </div>
             <div className="csp-statCol">
               <div className="csp-statGrid csp-statGrid--lg" style={{ "--rows": 3 }}>
-                <span className="csp-statVal">XX</span>
+                <span className="csp-statVal">3X</span>
                 <span className="csp-cell" />
                 <span className="csp-cell" />
                 <span className="csp-cell" />

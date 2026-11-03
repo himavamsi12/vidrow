@@ -10,12 +10,12 @@ export const metadata = {
     "How celebrity performance ads helped GoodScore scale: one shoot, tested hook by hook, competing on cost per conversion in the same account and auction.",
 };
 
-// the production system: one shoot to eighteen live ads
+// the production system: one shoot to twenty-nine live ads
 const SYSTEM = [
   { val: "1", label: "shoot day", desc: "an 8-hour shoot, designed for maximum output" },
   { val: "6", label: "scripts", desc: "each mapped to a real user intent and structures derived from winning ad formats" },
   { val: "3", label: "hooks per script", desc: "openings tested independently" },
-  { val: "18", label: "live ad assets", desc: "cut for Meta feed + YouTube, 16:9 and vertical", hi: true },
+  { val: "29", label: "live ad assets", desc: "cut for Meta feed + YouTube, 16:9 and vertical", hi: true },
 ];
 
 // the celebrity ads' share of the top-50 cohort (bar width is the value)
