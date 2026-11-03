@@ -33,10 +33,10 @@ const COSTS = [
 
 // how the celebrity ads did against the rest, stage by stage
 const FUNNEL = [
-  { stage: "STOP", title: "Hook rate", sub: "a recognised face earns the pause", val: "+13%" },
-  { stage: "WATCH", title: "Completion rate", sub: "viewers stay through the message", val: "+27%" },
-  { stage: "ACT", title: "Click \u2192 conversion", sub: "clicks arrive pre-sold", val: "+15%" },
-  { stage: "COMMIT", title: "Install \u2192 registration", sub: "higher-intent users stick", val: "65% vs 57%" },
+  { stage: "STOP", title: "Hook rate", sub: "A recognised face earns the pause in-feed.", val: "+13%" },
+  { stage: "WATCH", title: "Completion rate", sub: "Viewers stayed through the message, not just the hook.", val: "+27%" },
+  { stage: "ACT", title: "Click \u2192 conversion", sub: "Clicks arrived pre-sold; trust carried into the store.", val: "+15%" },
+  { stage: "COMMIT", title: "Install \u2192 registration", sub: "Higher-intent users, more installs became accounts.", val: "+18%" },
 ];
 
 // Google: three numbers
