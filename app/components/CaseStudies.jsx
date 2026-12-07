@@ -10,6 +10,7 @@ export const DEEP_DIVES = [
   {
     kind: "he",
     title: "Helium sold 500 ACs a day within a month of launch",
+    titleLines: ["Helium sold 500", "ACs a day within", "a month of launch"],
     img: "/deepdrive-new/image 294.webp",
     logo: "/deepdrive-new/logos/helium.webp",
     logoAlt: "Helium",
@@ -18,7 +19,8 @@ export const DEEP_DIVES = [
   },
   {
     kind: "px",
-    title: "PlatinumRx scaled reach through UGC & Celebrity Performance",
+    title: "PlatinumRx leveraged Celebrity and UGC assets to increase reach 3x in 2 months",
+    titleLines: ["PlatinumRx leveraged", "Celebrity and UGC", "assets to increase", "reach 3x in 2 months"],
     img: "/deepdrive-new/2.webp?v=2",
     logo: "/deepdrive-new/logos/platinumrx.webp",
     logoAlt: "PlatinumRx",
@@ -28,6 +30,7 @@ export const DEEP_DIVES = [
   {
     kind: "st",
     title: "0 to 300k paid users in 80 days",
+    titleLines: ["0 to 300k paid", "users in 80 days"],
     img: "/deepdrive-new/3.webp",
     name: "Stealth App",
     href: "/case-study/stealth-app",
@@ -35,6 +38,7 @@ export const DEEP_DIVES = [
   {
     kind: "ma",
     title: "Masai\u2019s performance marketing scaled by 20x in 10 months",
+    titleLines: ["Masai's performance", "marketing scaled", "by 20x in 10 months"],
     img: "/deepdrive-new/4.webp",
     logo: "/deepdrive-new/masai-logo.webp",
     logoAlt: "Masai",
@@ -44,6 +48,7 @@ export const DEEP_DIVES = [
   {
     kind: "cu",
     title: "CuriousJr observed a dip of 25% in CAC with UGC creatives",
+    titleLines: ["CuriousJr observed", "a dip of 25% in CAC", "with UGC creatives"],
     img: "/deepdrive-new/5.webp",
     logo: "/deep%20drives/curious%20jr.webp",
     logoAlt: "CuriousJr",
@@ -53,6 +58,7 @@ export const DEEP_DIVES = [
   {
     kind: "ap",
     title: "ApnaMart builds absolute category authority in staples category",
+    titleLines: ["ApnaMart builds", "absolute category", "authority in staples", "category"],
     img: "/deep drives/apnamart deep drive.webp",
     logo: "/partnership/apnamart.svg",
     logoAlt: "ApnaMart",
@@ -62,6 +68,7 @@ export const DEEP_DIVES = [
   {
     kind: "vy",
     title: "Vyapar built its category authority through its businessman-first brand narratives",
+    titleLines: ["Vyapar built its category", "authority through its", "businessman-first", "brand narratives"],
     img: "/deepdrive-new/7.webp",
     logo: "/deepdrive-new/logos/vyapar.webp",
     logoAlt: "Vyapar",
@@ -71,6 +78,7 @@ export const DEEP_DIVES = [
   {
     kind: "gs",
     title: "GoodScore reduced creative costs by 75% with celebrity performance assets",
+    titleLines: ["GoodScore reduced", "creative costs by 75%", "with celebrity", "performance assets"],
     img: "/deepdrive-new/8.webp",
     logo: "/partnership/goodscore.svg",
     logoAlt: "GoodScore",
@@ -79,6 +87,7 @@ export const DEEP_DIVES = [
   {
     kind: "cl",
     title: "CuriousJr cut cost per enrolment by 22% with celebrity performance ads",
+    titleLines: ["CuriousJr cut cost", "per enrolment by 22%", "with celebrity", "performance ads"],
     img: "/deepdrive-new/curiousjr-shailesh.webp",
     logo: "/deep%20drives/curious%20jr.webp",
     logoAlt: "CuriousJr",
@@ -88,6 +97,7 @@ export const DEEP_DIVES = [
   {
     kind: "ao",
     title: "ApnaMart lifted online delivery adoption 4.2x with offline and online marketing",
+    titleLines: ["ApnaMart lifted", "online delivery", "adoption 4.2x with", "offline and online marketing"],
     img: "/deepdrive-new/6.webp",
     logo: "/partnership/apnamart.svg",
     logoAlt: "ApnaMart",
@@ -97,6 +107,7 @@ export const DEEP_DIVES = [
   {
     kind: "se",
     title: "Seekho achieves 23% dip in CAC with celebrity performance marketing",
+    titleLines: ["Seekho achieves 23%", "dip in CAC with", "celebrity performance", "marketing"],
     img: "/deepdrive-new/9.webp",
     logo: "/deepdrive-new/seekho-logo.webp",
     logoAlt: "Seekho",
@@ -106,6 +117,7 @@ export const DEEP_DIVES = [
   {
     kind: "ng",
     title: "NeuralGarage is cracking global marketing at Indian costs",
+    titleLines: ["NeuralGarage is", "cracking global", "marketing at Indian", "costs"],
     img: "/deepdrive-new/10.webp",
     logo: "/deepdrive-new/neuralgarage-logo.webp",
     logoAlt: "NeuralGarage",
@@ -138,7 +150,11 @@ export function DiveCard({ d, repeat = false }) {
       ) : (
         <span className="cs-name">{d.name}</span>
       )}
-      <h3 className="cs-title">{d.title}</h3>
+      <h3 className="cs-title">
+        {d.titleLines
+          ? d.titleLines.map((line) => <span className="cs-title-line" key={line}>{line}</span>)
+          : d.title}
+      </h3>
       <img className="cs-person" src={d.img} alt={`From the ${brand} case study`} loading="lazy" />
     </Tag>
   );

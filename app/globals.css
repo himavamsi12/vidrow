@@ -4210,6 +4210,10 @@ html[data-hero-curtain] .hx-bar {
   letter-spacing: -.01em
 }
 
+.cs-title-line {
+  display: block
+}
+
 /* every cut-out stands the same height in the bottom-right corner; a wide
    one is held to 64% of the card and shrinks to fit, still bottom-right */
 .cs-person {
@@ -22787,11 +22791,11 @@ a.vfoot__play:hover svg {
 
 .vfoot__col ul {
   display: grid;
-  gap: 15px;
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   color: rgba(255, 255, 255, .78);
   overflow-wrap: anywhere
@@ -22978,7 +22982,7 @@ a.vfoot__play:hover svg {
 
   .vfoot__col ul {
     gap: 0;
-    font-size: 14px
+    font-size: 16px
   }
 
   .vfoot__col li > * {
@@ -23053,7 +23057,7 @@ a.vfoot__play:hover svg {
 
 .wk-sub {
   margin: 0 0 6px;
-  font-size: clamp(14px, 1.1vw, 17px);
+  font-size: 18px;
   color: #444;
   text-align: right
 }
@@ -23230,7 +23234,7 @@ a.vfoot__play:hover svg {
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(30px, 4.5vw, 78px);
+  font-size: 68px;
   line-height: 1.18;
   letter-spacing: -.03em
 }
@@ -23312,20 +23316,20 @@ a.vfoot__play:hover svg {
   display: block;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(32px, 4vw, 68px);
+  font-size: 56px;
   line-height: 1.2;
   letter-spacing: -.03em
 }
 
 .csl-sky span {
   display: block;
-  font-size: clamp(12px, 1.05vw, 17px)
+  font-size: 16px
 }
 
 .csl {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: clamp(56px, 8vw, 128px) var(--side) clamp(24px, 4vw, 64px);
+  padding: 144px var(--side) clamp(24px, 4vw, 64px);
   scroll-margin-top: 80px
 }
 
@@ -23370,9 +23374,28 @@ a.vfoot__play:hover svg {
   color: #777
 }
 
+@media (min-width:641px) {
+  .csl-selects label:first-child select {
+    width: 48px;
+    padding-right: 2px
+  }
+
+  .csl-selects label:last-child select {
+    width: 84px;
+    padding-right: 10px
+  }
+}
+
 .csl-selects select {
   border: 0;
-  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  background-image: url("/vidrow_arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 13px 8px;
+  padding-right: 16px;
   font: 600 13px var(--body);
   color: #111;
   cursor: pointer
@@ -23381,7 +23404,7 @@ a.vfoot__play:hover svg {
 .csl-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 40px)
+  gap: 40px
 }
 
 .csl-grid .cs-card,
@@ -23390,6 +23413,19 @@ a.vfoot__play:hover svg {
   height: auto;
   margin: 0;
   aspect-ratio: 400 / 370
+}
+
+.csl-grid .cs-logo,
+.csl-grid .cs-name {
+  margin: 24px 0 0 24px
+}
+
+.csl-grid .cs-title {
+  width: 288px;
+  max-width: 288px;
+  margin: 12px 0 0 24px;
+  padding: 0;
+  font-size: 24px
 }
 
 .csl-none {
@@ -23438,7 +23474,7 @@ a.vfoot__play:hover svg {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-content: start;
     height: 33.333vw;
-    padding: 6.8vw 0 0
+    padding: 3vw 0 0
   }
 
   .csl-sky li,
@@ -23448,12 +23484,12 @@ a.vfoot__play:hover svg {
 
   .csl-sky strong {
     margin-bottom: 4px;
-    font-size: min(32px, 7vw);
+    font-size: 28px;
     white-space: nowrap
   }
 
   .csl-sky span {
-    font-size: clamp(10px, 2.8vw, 14px);
+    font-size: 13px;
     line-height: 1.3
   }
 
@@ -23469,8 +23505,30 @@ a.vfoot__play:hover svg {
   }
 
   .csl-selects label {
-    justify-content: space-between;
+    justify-content: flex-start;
     white-space: nowrap
+  }
+
+  .csl-selects label:first-child {
+    justify-content: space-between;
+    gap: 8px;
+    padding-right: 12px
+  }
+
+  .csl-selects label:first-child select {
+    width: 44px;
+    padding-right: 16px
+  }
+
+  .csl-selects label:last-child {
+    justify-content: space-between;
+    gap: 12px;
+    padding-right: 12px
+  }
+
+  .csl-selects label:last-child select {
+    width: 84px;
+    padding-right: 16px
   }
 
   .csl-selects select {
@@ -23479,6 +23537,8 @@ a.vfoot__play:hover svg {
 
   .csl-chips {
     flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none

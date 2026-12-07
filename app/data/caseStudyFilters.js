@@ -19,4 +19,4 @@ export const CASE_STUDY_TAGS = {
 };
 
 // the order the cards open in, per the design
-export const RECENT = ["he", "px", "st", "ma", "cu", "ao", "gs", "ap", "vy", "ng", "se", "cl"];
+export const RECENT = ["he", "px", "st", "ma", "cu", "ap", "gs", "ao", "vy", "ng", "se", "cl"];
