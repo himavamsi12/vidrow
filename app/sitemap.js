@@ -19,6 +19,8 @@ export default function sitemap() {
 
   return [
     page("/", 1, "weekly"),
+    page("/work", 0.8),
+    page("/case-study", 0.8),
     page("/about", 0.8),
     page("/contact", 0.8),
     ...caseStudies.map((slug) => page(`/case-study/${slug}`, 0.7)),

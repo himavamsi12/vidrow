@@ -6,7 +6,7 @@ import CsThree from "./CsThree";
 // the four story cards. Each image is a cut-out that sits on the card's
 // coloured panel; the brand sits at the top, as a white logo or plain text,
 // with the title under it.
-const DEEP_DIVES = [
+export const DEEP_DIVES = [
   {
     kind: "he",
     title: "Helium sold 500 ACs a day within a month of launch",
@@ -122,7 +122,7 @@ const REPEAT = 2;
 // one story card: the title on top, the cut-out, the brand along the foot
 // every image has its alt text; a repeat (there for the sideways loop) is
 // hidden from screen readers as a whole instead, so it isn't read twice
-function DiveCard({ d, repeat = false }) {
+export function DiveCard({ d, repeat = false }) {
   const Tag = d.href ? "a" : "article";
   const link = d.href ? { href: d.href, tabIndex: repeat ? -1 : undefined } : {};
   const brand = d.logoAlt || d.name;

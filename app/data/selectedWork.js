@@ -61,7 +61,8 @@ export const SW_TABS = [
       ["Stop testing your team", "GoCodeo", "gacodeo.webp", "/campaign/stop-testing-your-team"],
       ["WhatsApp Solved", "Periskope", "periscope.webp", "/campaign/whatsapp-solved"],
       ["Just Fake It", "DRAMA", "drama.webp", "/campaign/just-fake-it"],
-      ["Not Just AI", "Kim.cc", "klim.cc.webp", "/campaign/not-just-ai"],
+      // hidden for now:
+      // ["Not Just AI", "Kim.cc", "klim.cc.webp", "/campaign/not-just-ai"],
       ["Maximise", "Maxim", "maxim.webp", "/campaign/maximise"],
     ],
   },

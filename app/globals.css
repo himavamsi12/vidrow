@@ -5267,14 +5267,6 @@ html[data-hero-curtain] .hx-bar {
   justify-content: flex-start
 }
 
-.vfoot__copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: clamp(24px, 3vw, 40px)
-}
-
 .vfoot__title {
   font-family: var(--display);
   font-weight: 400;
@@ -5283,63 +5275,6 @@ html[data-hero-curtain] .hx-bar {
   line-height: 1.14;
   letter-spacing: -.025em;
   max-width: 16ch
-}
-
-.vfoot__ctaWrap {
-  display: flex
-}
-
-.vfoot__cta {
-  display: inline-flex;
-  align-items: stretch;
-  text-decoration: none;
-  background: var(--paper)
-}
-
-.vfoot__ctaLabel {
-  display: flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 16px;
-  color: #121212;
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  white-space: nowrap
-}
-
-.vfoot__ctaIcon {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  background: var(--acid);
-  display: grid;
-  place-items: center;
-  transition: background-color var(--btn-dur) var(--btn-ease)
-}
-
-.vfoot__ctaMark {
-  display: grid;
-  grid-template-columns: repeat(3, 6px);
-  grid-template-rows: repeat(3, 6px);
-  gap: 1px
-}
-
-.vfoot__ctaMark i {
-  grid-column: calc(var(--x) + 1);
-  grid-row: calc(var(--y) + 1);
-  background: var(--violet);
-  transition: background-color var(--btn-dur) var(--btn-ease)
-}
-
-.vfoot__cta:hover .vfoot__ctaIcon {
-  background: var(--violet)
-}
-
-.vfoot__cta:hover .vfoot__ctaMark i {
-  background: var(--acid)
 }
 
 /* the well sits at the bottom of this box — its own aspect-ratio just
@@ -5540,101 +5475,13 @@ html[data-hero-curtain] .hx-bar {
   transform: none
 }
 
-.vfoot__bottomRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  flex-wrap: wrap
-}
-
-.vfoot__tagline {
-  margin: 0;
-  font-family: var(--body);
-  font-size: 16px;
-  color: rgba(255, 255, 255, .72);
-  white-space: nowrap
-}
-
-.vfoot__legal {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--body);
-  font-size: 13px;
-  color: rgba(255, 255, 255, .5)
-}
-
-.vfoot__legal a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px
-}
-
-.vfoot__legal a:hover {
-  color: var(--paper)
-}
-
-.vfoot__dot {
-  color: rgba(255, 255, 255, .3)
-}
-
 /* the office cities ahead of the copyright, each behind a small acid pin */
-.vfoot__offices {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px
-}
-
-.vfoot__office {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px
-}
-
-.vfoot__pin {
-  width: 1.15em;
-  height: 1.15em;
-  flex: none;
-  color: var(--acid)
-}
-
-.vfoot__bar {
-  width: 1px;
-  height: 1em;
-  background: rgba(255, 255, 255, .35)
-}
 
 @media (prefers-reduced-motion:reduce) {
   .vfoot__bottom {
     opacity: 1;
     transform: none;
     transition: none
-  }
-}
-
-@media (max-width:640px) {
-  .vfoot__bottomRow {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 12px
-  }
-
-  .vfoot__tagline {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-size: 11px;
-    max-width: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis
-  }
-
-  .vfoot__legal {
-    flex: none;
-    gap: 4px;
-    font-size: 10px;
-    white-space: nowrap
   }
 }
 
@@ -11506,58 +11353,10 @@ button:focus-visible,
   background-size: 32px 32px
 }
 
-.vfoot__copy {
-  gap: 0
-}
-
 .vfoot__title {
   max-width: none;
   font-size: clamp(36px, 4.4vw, 64px);
   line-height: 1.1
-}
-
-.vfoot__sub {
-  margin: clamp(16px, 1.6vw, 24px) 0 0;
-  max-width: 420px;
-  font-family: var(--body);
-  font-size: 14px;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, .85)
-}
-
-.vfoot__ctaWrap {
-  gap: 24px;
-  margin-top: clamp(24px, 2.4vw, 36px);
-  flex-wrap: wrap;
-  justify-content: center
-}
-
-.vfoot__cta--ghost {
-  background: #000;
-  box-shadow: inset 0 0 0 1px var(--paper)
-}
-
-.vfoot__cta--ghost .vfoot__ctaLabel {
-  color: var(--paper)
-}
-
-.vfoot__cta--ghost .vfoot__ctaIcon {
-  background: #000;
-  /* the divider on the left and the button's outline round the rest: the icon
-     is opaque now, so the button's own inset outline no longer shows through it */
-  box-shadow: inset 0 0 0 1px var(--paper)
-}
-
-.vfoot__cta--ghost .vfoot__ctaMark i {
-  background: var(--acid)
-}
-
-.vfoot__cta--ghost:hover .vfoot__ctaIcon {
-  background: var(--acid)
-}
-
-.vfoot__cta--ghost:hover .vfoot__ctaMark i {
-  background: var(--ink)
 }
 
 /* a shorter footer to begin with: less runway above the wordmark and less
@@ -11585,10 +11384,6 @@ button:focus-visible,
 /* ── footer, mobile (per the mobile mock): centred title, the two buttons
    stacked at one width, no paragraph, and two short notes under the
    wordmark in place of the tagline / legal row ── */
-.vfoot__m,
-.vfoot__mNote {
-  display: none
-}
 
 @media (max-width:640px) {
   .vfoot {
@@ -11600,49 +11395,7 @@ button:focus-visible,
     line-height: 1.1
   }
 
-  .vfoot__sub {
-    display: none
-  }
-
-  .vfoot__d {
-    display: none
-  }
-
-  .vfoot__m {
-    display: inline
-  }
-
-  .vfoot__ctaWrap {
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    margin-top: 32px
-  }
-
-  .vfoot__cta {
-    width: 194px
-  }
-
-  .vfoot__ctaLabel {
-    flex: 1;
-    justify-content: center;
-    height: 40px;
-    padding: 0 12px;
-    font-size: 12px;
-    letter-spacing: .12em
-  }
-
-  .vfoot__ctaIcon {
-    width: 40px;
-    height: 40px
-  }
-
   /* the cells close up into one solid step, as in the mock */
-  .vfoot__ctaMark {
-    grid-template-columns: repeat(3, 7px);
-    grid-template-rows: repeat(3, 7px);
-    gap: 0
-  }
 
   .vfoot__wellWrap {
     margin-top: 48px
@@ -11652,50 +11405,15 @@ button:focus-visible,
     padding-top: 40px
   }
 
-  .vfoot__tagline,
-  .vfoot__legal {
-    display: none
-  }
-
-  .vfoot__bottomRow {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between
-  }
-
   /* the copyright and legal links: their own centred line under the notes */
-  .vfoot__mLegal {
-    flex: 0 0 100%;
-    text-align: center;
-    white-space: nowrap
-  }
-
-  .vfoot__mNote {
-    display: block;
-    margin: 0;
-    font-family: var(--body);
-    font-size: 12px;
-    line-height: 1.25;
-    color: rgba(255, 255, 255, .85)
-  }
 
   .vfoot__mNote--r {
     text-align: right
   }
 
   /* Privacy and Terms, with a little padding so each is an easy tap */
-  .vfoot__mNote a {
-    display: inline-block;
-    padding: 6px 0;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px
-  }
 
   /* the pin sits level with its city */
-  .vfoot__mNote a.vfoot__office {
-    display: inline-flex
-  }
 }
 
 /* ── campaign page (Vyapar): a back link, the title beside a short blurb, and
@@ -12155,51 +11873,6 @@ button:focus-visible,
 }
 
 /* footer, per the design: solid step icons, a two-line blurb, smaller bottom row */
-.vfoot__ctaStep {
-  width: 40px;
-  height: 40px;
-  display: block;
-  fill: var(--violet);
-  transition: fill var(--btn-dur) var(--btn-ease)
-}
-
-.vfoot__cta:hover .vfoot__ctaStep {
-  fill: var(--acid)
-}
-
-.vfoot__cta--ghost .vfoot__ctaStep {
-  fill: var(--acid)
-}
-
-.vfoot__cta--ghost:hover .vfoot__ctaStep {
-  fill: var(--ink)
-}
-
-@media (min-width:641px) {
-  .vfoot__sub {
-    max-width: none
-  }
-}
-
-@media (max-width:640px) {
-  .vfoot__subBr {
-    display: none
-  }
-}
-
-.vfoot__tagline {
-  font-size: 14px;
-  color: rgba(255, 255, 255, .85)
-}
-
-.vfoot__legal {
-  font-size: 12px;
-  color: rgba(255, 255, 255, .85)
-}
-
-.vfoot__dot {
-  color: rgba(255, 255, 255, .85)
-}
 
 /* the footer heading is 64px (the other section headings are 48px) */
 @media (min-width:641px) {
@@ -14789,21 +14462,6 @@ button:disabled {
 }
 
 /* every footer keeps its line of copy on phones too */
-@media (max-width:640px) {
-  .vfoot .vfoot__sub {
-    display: block;
-    max-width: 320px;
-    margin: 16px auto 0;
-    text-align: center
-  }
-}
-
-@media (max-width:640px) {
-  .vfoot--showSub .vfoot__wellWrap {
-    margin-top: 40px
-  }
-}
-
 /* the panel is exactly as tall as the stage list, so the gap under the heading is
    a steady 80px at every stage; the board centres on the list, and the pinned
    block lines up from the top so the heading never moves as stages open */
@@ -15405,9 +15063,6 @@ body{font-size:1.1940vw}
 .news-title{font-size:6.31cqw}
 .news-read{font-size:3.883cqw}
 .vfoot__title{font-size:4.1791vw}
-.vfoot__ctaLabel{font-size:0.8955vw}
-.vfoot__tagline{font-size:1.1940vw}
-.vfoot__legal{font-size:0.9701vw}
 .csp-sideNav-index{font-size:1.4925vw}
 .csp-sideNav-label{font-size:0.9701vw}
 .csp-h{font-size:clamp(28px, 3.6vw, 48px)}
@@ -15598,7 +15253,6 @@ body{font-size:1.1940vw}
 .fwm-line{font-size:4.25cqw}
 .fwm-quote p{font-size:3.95cqw}
 .vfoot__title{font-size:clamp(36px, 4.4vw, 64px)}
-.vfoot__sub{font-size:1.0448vw}
 .cmp-back{font-size:1.0448vw}
 .cmp-h{font-size:clamp(28px, 3.1vw, 52px)}
 .cmp-by{font-size:clamp(12px, .9vw, 14px)}
@@ -15617,8 +15271,6 @@ body{font-size:1.1940vw}
 @media (min-width:901px){.pr-legend{font-size:1.1194vw}}
 @media (min-width:901px){.pr-legend{font-size:clamp(12px, .8vw, 15px)}}
 .news-card .news-title{font-size:1.9403vw}
-.vfoot__tagline{font-size:1.0448vw}
-.vfoot__legal{font-size:0.8955vw}
 @media (min-width:641px){.vfoot__title{font-size:4.7761vw}}
 .fwm-by b{font-size:1.0448vw}
 .fwm-line{font-size:1.1940vw}
@@ -23031,4 +22683,854 @@ main.csp .cap-pillars li:last-child {
 
 .csp--masai .csp-flow-outcomes {
   text-align: center
+}
+
+/* ── footer layout: heading and button on one row, the wordmark, a panel of
+   link columns, then a ruled legal row ── */
+.vfoot {
+  padding: 72px var(--side) 0
+}
+
+.vfoot__copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px
+}
+
+.vfoot__title {
+  text-align: left
+}
+
+.vfoot__cta {
+  flex: none;
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--paper);
+  text-decoration: none
+}
+
+.vfoot__ctaLabel,
+.vfoot__play > span:first-child {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-family: var(--body);
+  color: #121212;
+  white-space: nowrap
+}
+
+.vfoot__ctaLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase
+}
+
+.vfoot__ctaIcon,
+.vfoot__playIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--btn-dur) var(--btn-ease)
+}
+
+.vfoot__ctaIcon {
+  width: 42px;
+  height: 42px;
+  background: var(--acid)
+}
+
+.vfoot__ctaIcon svg,
+.vfoot__playIcon svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--violet);
+  transition: fill var(--btn-dur) var(--btn-ease)
+}
+
+.vfoot__cta:hover .vfoot__ctaIcon,
+a.vfoot__play:hover .vfoot__playIcon {
+  background: var(--violet)
+}
+
+.vfoot__cta:hover svg,
+a.vfoot__play:hover svg {
+  fill: var(--acid)
+}
+
+/* a clear gap under the wordmark, whether or not any runway is left over
+   above the panel once the wordmark has risen */
+.vfoot__bottom {
+  padding-top: 32px
+}
+
+.vfoot__panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  gap: 40px 24px;
+  padding: 44px 32px 32px;
+  background: #212121;
+  border-radius: 4px;
+  font-family: var(--body)
+}
+
+.vfoot__colTitle {
+  margin: 0 0 24px;
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase
+}
+
+.vfoot__col ul {
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .78);
+  overflow-wrap: anywhere
+}
+
+.vfoot__col a {
+  color: inherit;
+  text-decoration: none
+}
+
+.vfoot__col a:hover {
+  color: var(--acid)
+}
+
+.vfoot__top {
+  grid-column: 5;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -64px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 15px var(--body);
+  color: rgba(255, 255, 255, .78);
+  cursor: pointer
+}
+
+.vfoot__top span {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 2px
+}
+
+.vfoot__top svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #121212;
+  stroke-width: 2
+}
+
+/* the rule above the legal row runs the full width of the screen */
+.vfoot__base {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 32px calc(-1 * var(--side)) 0;
+  padding: 32px var(--side);
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  font-family: var(--body);
+  font-size: 14px;
+  color: rgba(255, 255, 255, .75)
+}
+
+.vfoot__base p {
+  margin: 0
+}
+
+.vfoot__legal {
+  display: flex;
+  gap: 8px
+}
+
+.vfoot__legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.vfoot__legal a:hover {
+  color: var(--paper)
+}
+
+.vfoot__play {
+  justify-self: end;
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--acid);
+  text-decoration: none
+}
+
+.vfoot__playIcon {
+  width: 32px;
+  height: 32px;
+  background: var(--paper)
+}
+
+.vfoot__playIcon svg {
+  width: 16px;
+  height: 16px
+}
+
+@media (max-width:900px) {
+  .vfoot__panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 28px 20px
+  }
+
+  .vfoot__col--services,
+  .vfoot__col--contact {
+    grid-column: 1 / -1
+  }
+
+  .vfoot__top {
+    grid-column: 1 / -1;
+    margin-top: 0
+  }
+}
+
+@media (max-width:640px) {
+  .vfoot {
+    padding: 56px 20px 0
+  }
+
+  .vfoot__copy {
+    flex-direction: column;
+    align-items: flex-start
+  }
+
+  .vfoot__bottom {
+    padding-top: 28px
+  }
+
+  .vfoot__base {
+    grid-template-columns: 1fr auto;
+    margin: 28px -20px 0;
+    padding: 22px 20px
+  }
+
+  .vfoot__copyright {
+    grid-row: 2;
+    grid-column: 1 / -1
+  }
+}
+
+.vfoot__bottomIn {
+  overflow: visible
+}
+
+/* tablets: services runs down the left, the other four sit two by two beside
+   it, and the heading shrinks so it stays on two lines next to the button */
+@media (min-width:641px) and (max-width:900px) {
+  .vfoot__title {
+    font-size: 5.4vw !important
+  }
+
+  .vfoot__panel {
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    padding: 32px 24px 24px
+  }
+
+  .vfoot__col--services {
+    grid-column: 1;
+    grid-row: span 2
+  }
+
+  .vfoot__col--contact {
+    grid-column: auto
+  }
+}
+
+/* phones: services on its own, then the rest two by two, with each link a
+   comfortable tap */
+@media (max-width:640px) {
+  .vfoot__title {
+    font-size: min(34px, 8.4vw)
+  }
+
+  .vfoot__panel {
+    gap: 28px 16px;
+    padding: 24px 16px 20px
+  }
+
+  .vfoot__colTitle {
+    margin-bottom: 8px;
+    font-size: 13px
+  }
+
+  .vfoot__col ul {
+    gap: 0;
+    font-size: 14px
+  }
+
+  .vfoot__col li > * {
+    display: inline-block;
+    padding: 6px 0
+  }
+
+  .vfoot__col--socials {
+    grid-row: 2;
+    grid-column: 2
+  }
+
+  .vfoot__col--location {
+    grid-row: 3;
+    grid-column: 1
+  }
+
+  .vfoot__col--explore {
+    grid-row: 2;
+    grid-column: 1
+  }
+
+  .vfoot__col--contact {
+    grid-row: 3;
+    grid-column: 2
+  }
+
+  .vfoot__top {
+    min-height: 32px;
+    font-size: 14px
+  }
+}
+
+/* the narrowest phones: the email needs the full width */
+@media (max-width:359px) {
+  .vfoot__col--contact {
+    grid-row: 4;
+    grid-column: 1 / -1
+  }
+}
+
+/* ── work page: heading and blurb, then a film banner with a brand under
+   each fifth of it ── */
+.wk {
+  background: var(--paper);
+  color: var(--ink)
+}
+
+.wk-top {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(32px, 4vw, 64px) var(--side) 0
+}
+
+.wk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-bottom: clamp(24px, 2.8vw, 44px)
+}
+
+.wk-h {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -.035em
+}
+
+.wk-sub {
+  margin: 0 0 6px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  color: #444;
+  text-align: right
+}
+
+.wk-screen {
+  position: relative;
+  aspect-ratio: 2.35;
+  background: #000
+}
+
+.wk-screen > .cmp-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  aspect-ratio: auto
+}
+
+.wk-screen .cmp-videoPlay,
+.wk-screen .cmp-videoPoster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
+
+.wk-brands {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #EBEBEB
+}
+
+.wk-brand {
+  position: relative;
+  height: clamp(48px, 4.6vw, 72px);
+  display: grid;
+  place-items: center;
+  padding: 0 8px;
+  border: 0;
+  border-top: 2px solid transparent;
+  background: transparent;
+  cursor: pointer
+}
+
+.wk-brand img {
+  max-width: min(60%, 120px);
+  max-height: 24px;
+  filter: brightness(0);
+  opacity: .4
+}
+
+/* the open brand's tab turns white and stands up into the film */
+.wk-brand[aria-pressed="true"] {
+  height: calc(100% + clamp(18px, 2vw, 32px));
+  margin-top: calc(-1 * clamp(18px, 2vw, 32px));
+  border-top-color: var(--violet);
+  background: var(--paper)
+}
+
+.wk-brand[aria-pressed="true"] img {
+  opacity: 1
+}
+
+@media (max-width:640px) {
+  .wk-sub {
+    text-align: left
+  }
+
+  .wk-sub br {
+    display: none
+  }
+
+  .wk-screen {
+    aspect-ratio: 16 / 9
+  }
+
+  .wk-brand {
+    padding: 0 4px
+  }
+
+  .wk-brand img {
+    max-width: 90%;
+    max-height: 18px
+  }
+}
+
+/* some films carry a hairline of black down their sides: the still is scaled
+   just past it */
+.wk-screen .cmp-videoPlay {
+  overflow: hidden
+}
+
+.wk-screen .cmp-videoPoster {
+  transform: scale(1.012)
+}
+
+/* ── work page on phones: a taller banner, and all five brands on show,
+   three over two, so each logo stays readable and easy to tap ── */
+@media (max-width:640px) {
+  .wk-top {
+    padding-top: 28px
+  }
+
+  .wk-screen {
+    aspect-ratio: 4 / 3
+  }
+
+  .wk-brands {
+    grid-template-columns: repeat(6, 1fr)
+  }
+
+  .wk-brand,
+  .wk-brand[aria-pressed="true"] {
+    grid-column: span 2;
+    height: 52px;
+    margin-top: 0
+  }
+
+  .wk-brand:nth-child(n+4) {
+    grid-column: span 3
+  }
+
+  .wk-brand img {
+    max-width: 78%;
+    max-height: 20px
+  }
+
+  /* while a film plays, the box takes the film's own shape, so there are no
+     black bands above and below it */
+  .wk-screen:not(:has(.cmp-videoPlay)) {
+    aspect-ratio: 16 / 9
+  }
+
+  .wk-top + .sw {
+    padding-top: 48px
+  }
+}
+
+@media (max-width:360px) {
+  .wk-h {
+    font-size: 8.6vw
+  }
+}
+
+/* the work grid sets 16px sides on phones; the banner above it matches */
+@media (max-width:640px) {
+  .wk-top {
+    padding-left: 16px;
+    padding-right: 16px
+  }
+}
+
+/* ── case studies page: headline over a stepped skyline of three figures,
+   then the filtered grid of stories ── */
+.csl-page {
+  background: var(--paper);
+  color: var(--ink)
+}
+
+.csl-hero {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect x='8' y='8' width='3' height='3' fill='%23000' fill-opacity='.05'/%3E%3C/svg%3E")
+}
+
+.csl-copy {
+  position: relative;
+  z-index: 1;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(32px, 4.4vw, 72px) var(--side) 0
+}
+
+.csl-h {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 4.5vw, 78px);
+  line-height: 1.18;
+  letter-spacing: -.03em
+}
+
+.csl-sub {
+  margin: 16px 0 24px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  color: #333
+}
+
+.csl-cta {
+  display: inline-flex;
+  align-items: stretch;
+  background: #2B2B2B;
+  color: var(--paper);
+  text-decoration: none
+}
+
+.csl-cta > span:first-child {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase
+}
+
+.csl-ctaIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--acid)
+}
+
+.csl-ctaIcon svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--violet)
+}
+
+.csl-sky {
+  position: relative;
+  /* the violet steps rise beside the button, to the right of the copy */
+  margin-top: -3vw
+}
+
+.csl-sky > svg {
+  display: block;
+  width: 100%;
+  height: 28.6vw;
+  max-height: 520px
+}
+
+.csl-sky ul {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 243fr 191fr 224fr;
+  margin: 0;
+  padding: 0 0 2.4vw;
+  list-style: none
+}
+
+.csl-sky li {
+  padding: 0 1.2vw 0 2.8vw
+}
+
+.csl-sky li:first-child {
+  padding-left: var(--side)
+}
+
+.csl-sky li:last-child {
+  color: var(--paper)
+}
+
+.csl-sky strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 68px);
+  line-height: 1.2;
+  letter-spacing: -.03em
+}
+
+.csl-sky span {
+  display: block;
+  font-size: clamp(12px, 1.05vw, 17px)
+}
+
+.csl {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 128px) var(--side) clamp(24px, 4vw, 64px);
+  scroll-margin-top: 80px
+}
+
+.csl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px
+}
+
+.csl-chips,
+.csl-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px
+}
+
+.csl-chips button {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  background: #EBEBEB;
+  font: 14px var(--body);
+  color: #222;
+  cursor: pointer
+}
+
+.csl-chips button[aria-pressed="true"] {
+  background: var(--acid);
+  font-weight: 600
+}
+
+.csl-selects label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border: 1px solid #E4E4E4;
+  font-size: 13px;
+  color: #777
+}
+
+.csl-selects select {
+  border: 0;
+  background: transparent;
+  font: 600 13px var(--body);
+  color: #111;
+  cursor: pointer
+}
+
+.csl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 40px)
+}
+
+.csl-grid .cs-card,
+.csl-grid .cs-card:nth-child(even) {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  aspect-ratio: 400 / 370
+}
+
+.csl-none {
+  margin: 0;
+  padding: 48px 0;
+  text-align: center;
+  color: #666
+}
+
+@media (max-width:900px) {
+  .csl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media (max-width:640px) {
+  .csl-copy {
+    padding: 28px 16px 0
+  }
+
+  .csl-h {
+    font-size: min(34px, 8.4vw)
+  }
+
+  .csl-h br,
+  .csl-sub br {
+    display: none
+  }
+
+  /* phones: a square-block staircase, each figure inside its own three
+     columns of it (the bottom three rows, a third of the width tall) */
+  .csl-sky {
+    margin-top: 16px
+  }
+
+  .csl-sky > .csl-skyD {
+    display: none
+  }
+
+  .csl-sky > .csl-skyM {
+    display: block;
+    height: auto
+  }
+
+  .csl-sky ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    height: 33.333vw;
+    padding: 6.8vw 0 0
+  }
+
+  .csl-sky li,
+  .csl-sky li:first-child {
+    padding: 0 8px 0 12px
+  }
+
+  .csl-sky strong {
+    margin-bottom: 4px;
+    font-size: min(32px, 7vw);
+    white-space: nowrap
+  }
+
+  .csl-sky span {
+    font-size: clamp(10px, 2.8vw, 14px);
+    line-height: 1.3
+  }
+
+  .csl {
+    padding: 48px 16px 8px
+  }
+
+  /* the two dropdowns share one row */
+  .csl-selects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%
+  }
+
+  .csl-selects label {
+    justify-content: space-between;
+    white-space: nowrap
+  }
+
+  .csl-selects select {
+    min-width: 0
+  }
+
+  .csl-chips {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none
+  }
+
+  .csl-chips button {
+    flex: none
+  }
+
+  .csl-grid {
+    grid-template-columns: 1fr
+  }
+}
+
+/* keep each dropdown inside its own column on narrow phones */
+@media (max-width:640px) {
+  .csl-selects {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media (max-width:360px) {
+  .csl-selects label {
+    padding: 0 4px 0 8px;
+    font-size: 12px
+  }
+
+  .csl-selects select {
+    font-size: 12px
+  }
+}
+
+.csl-sky > .csl-skyM {
+  display: none
+}
+
+@media (max-width:640px) {
+  .csl-sky > .csl-skyM {
+    display: block
+  }
+}
+
+/* the first figure starts inside the pale block, clear of its left step */
+@media (min-width:641px) {
+  .csl-sky li:first-child {
+    padding-left: max(var(--side), calc(5.7vw + 16px))
+  }
+}
+
+/* the narrowest phones have less room under the longest label */
+@media (max-width:360px) {
+  .csl-sky ul {
+    padding-top: 5vw
+  }
 }

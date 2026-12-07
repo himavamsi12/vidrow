@@ -7,7 +7,8 @@ import WyMark from "./WyMark";
 import { SW_TABS } from "../data/selectedWork";
 import useNear from "../hooks/useNear";
 
-export default function SelectedWork() {
+// the homepage's work grid; the work page shows it under its own tag and title
+export default function SelectedWork({ tag = "Selected Work", title = "We make ads that people don\u2019t skip" }) {
   const [activeCat, setActiveCat] = useState(SW_TABS[0].cat);
   // set once a tab has been clicked, so the cards animate in on a tab change
   // but not on the page's first paint
@@ -72,16 +73,11 @@ export default function SelectedWork() {
         <Reveal className="sw-head">
           <div className="sw-headL">
             <div className="sw-tagwrap">
-              <span className="sw-tag">
-                Selected Work
-              </span>
+              <span className="sw-tag">{tag}</span>
               <TagMark />
             </div>
             <div className="sw-titleRow">
-              <h2 className="sw-h">
-                <span className="sw-d">We make ads that people don&rsquo;t skip</span>
-                <span className="sw-m">We make ads that people don&rsquo;t skip</span>
-              </h2>
+              <h2 className="sw-h">{title}</h2>
             </div>
           </div>
         </Reveal>

@@ -3,19 +3,61 @@
 import { useEffect, useRef, useState } from "react";
 import { FOOTER_PIECES } from "../data/footerPieces";
 import { OFFICES } from "../data/offices";
-import { LocationIcon } from "./ContactIcons";
+import { useLenis } from "lenis/react";
 
-// the office cities, each with a pin and a link to its map
-function OfficeLinks() {
+// the link columns in the panel under the wordmark. An item with no href is
+// written as plain text until its destination exists
+const COLUMNS = [
+  {
+    key: "services",
+    title: "Services",
+    items: [
+      "Performance Creatives",
+      "Brand Marketing",
+      "Celebrity Performance Creatives",
+      "Social Media Marketing",
+      "Ads Account Management",
+      "AI for Marketing",
+    ].map((label) => ({ label, href: "/#levers" })),
+  },
+  {
+    key: "explore",
+    title: "Explore",
+    items: [
+      { label: "About Us", href: "/about" },
+      { label: "Work", href: "/work" },
+      { label: "Case Studies", href: "/case-study" },
+      { label: "Careers", href: "mailto:contact@vidrow.in?subject=Careers" },
+    ],
+  },
+  {
+    key: "location",
+    title: "Location",
+    items: OFFICES.map((o) => ({ label: o.city, href: o.map })),
+  },
+  {
+    key: "socials",
+    title: "Socials",
+    items: [{ label: "Instagram" }, { label: "LinkedIn" }, { label: "X / Twitter" }],
+  },
+  {
+    key: "contact",
+    title: "Contact",
+    items: [
+      { label: "contact@vidrow.in", href: "mailto:contact@vidrow.in" },
+      { label: "+91 7753058498", href: "tel:+917753058498" },
+    ],
+  },
+];
+
+const PLAYGROUND_URL = null;
+
+// the violet or acid staircase the site's buttons carry
+function Step() {
   return (
-    <span className="vfoot__offices">
-      {OFFICES.map((o) => (
-        <a key={o.key} className="vfoot__office" href={o.map} target="_blank" rel="noopener noreferrer">
-          <LocationIcon className="vfoot__pin" />
-          {o.city}
-        </a>
-      ))}
-    </span>
+    <svg viewBox="10 10 20 20" aria-hidden="true">
+      <path d="M10 10 H30 V30 H23.333 V23.333 H16.667 V16.667 H10 Z" />
+    </svg>
   );
 }
 
@@ -29,6 +71,7 @@ const LEAD = Math.min(...FOOTER_PIECES.filter((p) => !p.pre).map((p) => p.at));
 const REVEAL_DELAY = 4260 - LEAD;
 
 export default function Footer({ hideCta = false, hideContactCta = false }) {
+  const lenis = useLenis();
   const footerRef = useRef(null);
   const wellRef = useRef(null);
   const wellWrapRef = useRef(null);
@@ -179,50 +222,34 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
     };
   }, [revealed]);
 
+  const toTop = () => {
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const Playground = PLAYGROUND_URL ? "a" : "span";
+
   return (
     <footer
-      className={`vfoot vfoot--v2${playing ? " is-playing" : ""}${revealed ? " is-revealed" : ""}${hideCta ? " vfoot--noCta" : ""}${hideContactCta ? " vfoot--showSub" : ""}`}
+      className={`vfoot vfoot--v2${playing ? " is-playing" : ""}${revealed ? " is-revealed" : ""}${hideCta ? " vfoot--noCta" : ""}`}
       id="contact"
       ref={footerRef}
     >
-      {/* the contact page is already where "Click to grow" points, so it keeps
-          the heading but drops that one button, and "See our work" becomes
-          "Back to home" (see app/contact/page.js) */}
+      {/* the contact page is already where "Click to grow" points, so there
+          the button reads "Back to home" (see app/contact/page.js) */}
       {!hideCta && (
-      <div className="vfoot__copy">
-        <h2 className="vfoot__title">
-          Are You Building The <br />
-          Next Unicorn?
-        </h2>
-        <p className="vfoot__sub">
-          We work with a small number of startups at a time. If you&rsquo;re serious{" "}
-          <br className="vfoot__subBr" />
-          about scaling to the next round, we&rsquo;d like to hear from you.
-        </p>
-        <div className="vfoot__ctaWrap">
-          {!hideContactCta && (
-          <a className="vfoot__cta" href="/contact">
-            <span className="vfoot__ctaLabel">
-              <span className="vfoot__d">Click to grow</span>
-              <span className="vfoot__m">Click to grow</span>
-            </span>
+        <div className="vfoot__copy">
+          <h2 className="vfoot__title">
+            Are You Building The <br />
+            Next Unicorn?
+          </h2>
+          <a className="vfoot__cta" href={hideContactCta ? "/" : "/contact"}>
+            <span className="vfoot__ctaLabel">{hideContactCta ? "Back to home" : "Click to grow"}</span>
             <span className="vfoot__ctaIcon">
-              <svg className="vfoot__ctaStep" viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M10 10 H30 V30 H23.333 V23.333 H16.667 V16.667 H10 Z" />
-              </svg>
-            </span>
-          </a>
-          )}
-          <a className="vfoot__cta vfoot__cta--ghost" href={hideContactCta ? "/" : "/#work"}>
-            <span className="vfoot__ctaLabel">{hideContactCta ? "Back to home" : "See our work"}</span>
-            <span className="vfoot__ctaIcon">
-              <svg className="vfoot__ctaStep" viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M10 10 H30 V30 H23.333 V23.333 H16.667 V16.667 H10 Z" />
-              </svg>
+              <Step />
             </span>
           </a>
         </div>
-      </div>
       )}
 
       <div className="vfoot__wellWrap" ref={wellWrapRef}>
@@ -257,44 +284,51 @@ export default function Footer({ hideCta = false, hideContactCta = false }) {
       <div className="vfoot__bottomOuter">
         <div className="vfoot__bottomIn">
           <div className="vfoot__bottom">
-            <div className="vfoot__bottomRow">
-              <p className="vfoot__tagline">We make ads that people don&rsquo;t skip</p>
-              {/* mobile swaps the row for two short two-line notes */}
-              <p className="vfoot__mNote">
-                We make ads that
-                <br />
-                people don&rsquo;t skip
-              </p>
-              <p className="vfoot__mNote vfoot__mNote--r">
-                <OfficeLinks />
-              </p>
-              {/* phones: the copyright and the legal links on one centred line
-                  under the two notes */}
-              <p className="vfoot__mNote vfoot__mLegal">
-                © 2026. All rights reserved.
-                <span className="vfoot__dot" aria-hidden="true">
-                  {" · "}
+            <div className="vfoot__panel">
+              {COLUMNS.map((col) => (
+                <div className={`vfoot__col vfoot__col--${col.key}`} key={col.key}>
+                  <h3 className="vfoot__colTitle">{col.title}</h3>
+                  <ul>
+                    {col.items.map(({ label, href }) => (
+                      <li key={label}>
+                        {href ? (
+                          <a
+                            href={href}
+                            {...(href.startsWith("https") && { target: "_blank", rel: "noopener noreferrer" })}
+                          >
+                            {label}
+                          </a>
+                        ) : (
+                          <span>{label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <button type="button" className="vfoot__top" onClick={toTop}>
+                Back to top
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" />
+                  </svg>
                 </span>
-                <a href="/privacy-policy">Privacy</a>
-                <span className="vfoot__dot" aria-hidden="true">
-                  {" · "}
-                </span>
-                <a href="/terms-and-conditions">Terms</a>
-              </p>
+              </button>
+            </div>
 
-              <div className="vfoot__legal">
-                <OfficeLinks />
-                <span className="vfoot__bar" aria-hidden="true" />
-                <span>© 2026 Vidrow</span>
-                <span className="vfoot__dot" aria-hidden="true">
-                  ·
-                </span>
+            <div className="vfoot__base">
+              <p className="vfoot__legal">
                 <a href="/privacy-policy">Privacy</a>
-                <span className="vfoot__dot" aria-hidden="true">
-                  ·
-                </span>
+                <span aria-hidden="true">·</span>
                 <a href="/terms-and-conditions">Terms</a>
-              </div>
+              </p>
+              <p className="vfoot__copyright">© 2026 Vidrow</p>
+              <Playground className="vfoot__play" {...(PLAYGROUND_URL && { href: PLAYGROUND_URL })}>
+                <span>Playground</span>
+                <span className="vfoot__playIcon">
+                  <Step />
+                </span>
+              </Playground>
             </div>
           </div>
         </div>
