@@ -23366,7 +23366,7 @@ a.vfoot__play:hover svg {
 .csl-selects label {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 12px;
   height: 36px;
   padding: 0 8px 0 12px;
   border: 1px solid #E4E4E4;
@@ -23376,13 +23376,13 @@ a.vfoot__play:hover svg {
 
 @media (min-width:641px) {
   .csl-selects label:first-child select {
-    width: 48px;
-    padding-right: 2px
+    width: 40px;
+    padding-right: 12px
   }
 
   .csl-selects label:last-child select {
-    width: 84px;
-    padding-right: 10px
+    width: 72px;
+    padding-right: 12px
   }
 }
 
